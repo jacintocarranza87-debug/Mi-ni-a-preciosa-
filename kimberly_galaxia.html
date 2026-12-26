@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Kimberly, mi niña preciosa 💗</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030207;color:#fff;font-family:Georgia,"Times New Roman",serif}
+  body{background:radial-gradient(ellipse at 50% 68%,#32102d 0%,#100814 38%,#020207 78%)}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .shade{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 45%,rgba(0,0,0,.25));pointer-events:none}
+  .top{position:fixed;top:7%;left:0;width:100%;text-align:center;font-size:clamp(28px,6vw,48px);font-style:italic;text-shadow:0 0 12px #ff5aab,0 0 28px #ff1688;letter-spacing:1px}
+  .top span{display:inline-block;animation:pulse 1.8s infinite}
+  .message{position:fixed;left:50%;top:77%;transform:translate(-50%,-50%);width:min(88%,540px);text-align:center;font-size:clamp(17px,3.8vw,25px);line-height:1.45;color:#ffd9f0;text-shadow:0 0 12px #ff4ca5;animation:appear 3s ease both}
+  .message small{display:block;margin-top:12px;font-size:.72em;color:#fff0f8;font-style:italic}
+  .float{position:fixed;color:#f7a9df;font-size:clamp(14px,2.8vw,21px);font-style:italic;text-shadow:0 0 12px #ff3caa;animation:drift 6s ease-in-out infinite}
+  .f1{left:7%;top:49%}.f2{right:6%;top:57%;animation-delay:-2s}.f3{left:10%;top:80%;animation-delay:-4s}
+  .spark{position:fixed;font-family:Arial,sans-serif;filter:drop-shadow(0 0 8px #ff6ab9);animation:twinkle 2s infinite alternate}
+  .s1{left:12%;top:20%}.s2{right:13%;top:29%;animation-delay:.7s}.s3{right:20%;bottom:17%;animation-delay:1.2s}
+  .hint{position:fixed;bottom:3%;left:0;width:100%;text-align:center;font:12px Arial,sans-serif;color:#c9a8c1;opacity:.8}
+  @keyframes pulse{50%{transform:scale(1.13)}}
+  @keyframes drift{0%,100%{transform:translateY(0) rotate(-3deg);opacity:.65}50%{transform:translateY(-15px) rotate(3deg);opacity:1}}
+  @keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+  @keyframes appear{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+  @media(max-height:650px){.message{top:82%}.top{top:4%}.float.f3{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="shade"></div>
+<div class="top">Te amo <span>💗</span><br><span style="font-size:.48em;letter-spacing:2px">Kimberly, mi niña preciosa</span></div>
+<div class="float f1">Usted es mi cielo ✨</div>
+<div class="float f2">Mi lugar favorito 💞</div>
+<div class="float f3">Qué bonita es usted 🌷</div>
+<div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">♡</div>
+<div class="message">
+  Entre millones de estrellas, mi lugar favorito siempre será donde esté usted.
+  <small>Gracias por hacer tan bonito este pedacito de mi universo. ❤️</small>
+</div>
+<div class="hint">Toque la pantalla para hacer aparecer más estrellitas ✨</div>
+<script>
+const c=document.getElementById('sky'),ctx=c.getContext('2d');
+let w,h,dpr,stars=[],particles=[],heart=[],bursts=[];
+function resize(){
+ dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+ c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+ stars=Array.from({length:Math.min(230,Math.floor(w*h/3300))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.3,a:Math.random(),v:Math.random()*.018+.004}));
+ heart=[];
+ const scale=Math.min(w/390,h/720,1.25),cx=w/2,cy=h*.55;
+ for(let t=0;t<Math.PI*2;t+=.035){
+   const x=16*Math.pow(Math.sin(t),3);
+   const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+   heart.push({x:cx+x*scale*7.1,y:cy-y*scale*7.1});
+ }
+ particles=heart.map(p=>({x:Math.random()*w,y:Math.random()*h,tx:p.x,ty:p.y,phase:Math.random()*6.28}));
+}
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ for(const s of stars){s.a+=s.v;if(s.a>1||s.a<0)s.v*=-1;ctx.globalAlpha=.25+Math.abs(Math.sin(s.a*3))*.7;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}
+ ctx.globalAlpha=1;
+ // glowing heart outline made of moving pink particles
+ ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#ff168f';
+ for(const p of particles){
+  p.x+=(p.tx-p.x)*.035;p.y+=(p.ty-p.y)*.035;
+  const tw=.7+.3*Math.sin(Date.now()*.003+p.phase);
+  ctx.globalAlpha=tw;ctx.fillStyle=Math.random()>.12?'#ff3ca7':'#ffd4ef';
+  ctx.beginPath();ctx.arc(p.x,p.y,1.2+tw*1.1,0,Math.PI*2);ctx.fill();
+ }
+ ctx.restore();ctx.globalAlpha=1;
+ for(let i=bursts.length-1;i>=0;i--){
+  const b=bursts[i];b.r+=1.4;b.a-=.018;ctx.globalAlpha=Math.max(0,b.a);ctx.strokeStyle='#ff8bc9';ctx.lineWidth=2;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.stroke();if(b.a<=0)bursts.splice(i,1)
+ }
+ ctx.globalAlpha=1;requestAnimationFrame(draw);
+}
+function burst(x,y){bursts.push({x,y,r:2,a:1});}
+addEventListener('resize',resize);
+addEventListener('pointerdown',e=>{for(let i=0;i<4;i++)burst(e.clientX+(Math.random()-.5)*45,e.clientY+(Math.random()-.5)*45)});
+resize();draw();
+</script>
+</body>
+</html>
